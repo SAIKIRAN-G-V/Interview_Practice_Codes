@@ -1,0 +1,27 @@
+// In place reversing the string 
+
+#include <stdio.h>
+#include <string.h>
+char *reverse_string(char *str)
+{
+    int start=0;
+    int end= strlen(str)-1;
+    char temp;
+    while(start<end)
+    {
+        temp       = str[start];
+        str[start] = str[end];
+        str[end]   = temp;
+        start++;
+        end--;
+    }
+    return str;
+}
+int main() {
+    // Write C code here
+    
+    char string[]= "sk";
+    char *ret = reverse_string(string);
+    printf("%s", ret);
+    return 0;
+}

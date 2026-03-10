@@ -1,0 +1,29 @@
+//Count the no of vowels and consonants in a string
+
+#include<stdio.h>
+void count_vow_cons(char *str)
+{
+	int vowel_count =0;
+	int consonants_count=0;
+	while(*str++)
+	{
+		if(*str == 'a' || *str == 'e' || *str =='i' || *str == 'o' || *str =='u' || *str == 'A'|| *str == 'E'|| *str == 'I' || *str == 'O' || *str == 'U')
+		{
+			vowel_count++;
+		}
+		else
+		{
+			consonants_count++;
+		}
+	}
+
+	printf("The no. of Vowels are: %d\nThe no. of Consonants are: %d\n", vowel_count, consonants_count);
+
+}
+
+int main()
+{
+	char str[]="Saikiran sree";
+	count_vow_cons(str);
+	return 0;
+}

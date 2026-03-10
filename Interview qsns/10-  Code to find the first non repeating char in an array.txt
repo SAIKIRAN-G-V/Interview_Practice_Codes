@@ -1,0 +1,39 @@
+// Code to find the first non repeating char in an array
+#include <stdio.h>
+#include <string.h>
+int main() {
+    // Write C code here
+    char str[] = "kidkids";
+    int i,j, repeat, found=0;
+    for(i=0;i<strlen(str);i++)
+    {
+        repeat =0;
+        for(j=0;j<strlen(str);j++)
+        {
+            if(i != j && (str[i]==str[j]))
+            {
+            repeat =1;
+            break;
+            }
+        }
+        if(repeat == 0)
+        {
+            printf("The first non repeating character is: %c at index %d\n", str[i],i);
+            found =1; //making the flag "found = 1" we found the non repeat char
+            break;
+        }
+    }
+    if(found == 0)   // if no chars are single then found =0 then we can consider no non repeating chars in array
+    {
+        printf("No non repeating characters found\n");
+    }
+
+    return 0;
+}
+
+
+/*
+Test cases
+1) Saikiran
+2)Assam
+3)kidskids

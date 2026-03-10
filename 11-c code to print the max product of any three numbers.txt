@@ -1,0 +1,29 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+
+int main() {
+   int array[]={1,20,3,4,5,10};
+   int max=0,i,j,k;
+   int three_product;
+   int size= sizeof(array)/ sizeof(array[0]);
+   for(i=0;i<size;i++)
+   {
+       for(j=i+1;j<size;j++)
+       {
+           for(k=j+1;k<size;k++)
+           {
+               three_product = array[i]*array[j]*array[k];
+           //    printf("Three product is %d", three_product);
+               if(max< three_product)
+               {
+                   max = three_product;
+               }
+           }
+       }
+   }
+   printf("The max product of any three numbers is: %d", max);
+   
+   
+
+    return 0;
+}

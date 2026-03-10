@@ -1,0 +1,61 @@
+STM32F103_Project/
+│
+├── Core/
+│   ├── startup_stm32f103.s        # Startup assembly file (vectors + reset handler)
+│   ├── system_stm32f1xx.c         # System clock setup, PLL, etc.
+│   ├── main.c                     # Application main file
+│
+├── Device/
+│   ├── stm32f103.h                # Device-specific header (base addresses, bit defs)
+│   ├── stm32f103_gpio.h           # GPIO peripheral header
+│   ├── stm32f103_gpio.c           # GPIO implementation
+│   ├── stm32f103_usart.h          # USART peripheral header
+│   ├── stm32f103_usart.c          # USART implementation
+│   ├── stm32f103_i2c.h            # I2C peripheral header
+│   ├── stm32f103_i2c.c            # I2C implementation
+│   ├── stm32f103_spi.h            # SPI peripheral header
+│   ├── stm32f103_spi.c            # SPI implementation
+│   ├── stm32f103_rcc.h            # RCC clock control
+│   ├── stm32f103_rcc.c
+│   ├── stm32f103_timer.h          # Timers
+│   ├── stm32f103_timer.c
+│
+├── Drivers/
+│   ├── eeprom_at24c256.h          # Example higher-level driver
+│   ├── eeprom_at24c256.c
+│   ├── w25q64_flash.h
+│   ├── w25q64_flash.c
+│
+├── Include/
+│   ├── macros.h                   # Common macros (BIT, REG32, etc.)
+│   ├── types.h                    # uint8_t, uint16_t typedefs, enums
+│   ├── delay.h                    # Software delay routines (SysTick)
+│
+├── Build/
+│   ├── Makefile                   # Or CMakeLists.txt
+│   ├── linker.ld                  # Linker script
+│
+└── README.md                      # Notes and architecture description
+
+
+
+
+
+
+Core/
+├── Src/
+│   ├── main.c
+│
+├── Inc/
+│   ├── your headers
+
+Device/
+├── stm32f103_gpio.c
+├── stm32f103_gpio.h
+├── stm32f103_usart.c
+├── stm32f103_usart.h
+...
+Drivers/
+├── eeprom_at24c256.c
+├── eeprom_at24c256.h
+

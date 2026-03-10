@@ -1,0 +1,19 @@
+#include<stdio.h>
+
+int add(int a, int b){return a+b;}
+int sub(int a, int b){return a-b;}
+int mul(int a, int b){return a*b;}
+
+int main()
+{
+    int (*operation)(int,int);
+    operation =add;
+    printf("Add: %d\n", operation(4,5));
+    
+    operation =sub;
+    printf("Sub: %d\n", operation(4,5));
+    
+    operation =mul;
+    printf("Add: %d\n", operation(4,5));
+    return 0;
+}

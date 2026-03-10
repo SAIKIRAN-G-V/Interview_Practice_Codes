@@ -1,0 +1,24 @@
+// c code to find the missing number in an array
+// works only if no repeated elements are there(one element should be repeated once)
+#include <stdio.h>
+int find_missing_num(int array[], int size)
+{
+    int xor =0;
+   //= size+=1;
+    for(int i=0;i<size;i++)
+    {
+        xor = xor ^ array[i];
+    }
+    for(int i =0;i<=size;i++)
+    {
+        xor = xor ^ i;
+    }
+ return xor;
+}
+int main() {
+   int array[]={1,2,3,4,5,6,6};
+   int array_size= sizeof(array)/sizeof(array[0]);
+   
+   printf("The missing number is: %d\n",find_missing_num(array,array_size) );
+   return 0;
+}

@@ -1,0 +1,26 @@
+// string cat
+#include <stdio.h>
+#include <string.h>
+char *my_strcat(char *dest, const char*src)
+{
+    char *temp =dest;      //save string address
+    while(*dest)           //traverse till last of dest string 
+    {
+        *dest++;
+    }
+    while(*src)
+    {
+        *dest++=*src++;         // append the dest string with src string
+    }
+    *dest = '\0';                 // copy null character 
+    return temp;                  // return original dest
+}
+int main() {
+    // Write C code here
+    
+    char string[]= "sk";
+    char dest[100]= "Saikiran ";
+    my_strcat(dest, string);
+    printf("%s", dest);
+    return 0;
+}

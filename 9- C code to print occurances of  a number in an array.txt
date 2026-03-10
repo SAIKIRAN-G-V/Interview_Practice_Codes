@@ -1,0 +1,104 @@
+#include<stdio.h>
+
+
+void count_occurances(int array[], int size)
+{
+    int i,j;
+
+
+    int visited[size];
+
+    for(int i=0;i<size;i++)
+    {
+         visited[i]=0;
+    }
+
+    for (i=0;i<size;i++)
+    {
+        if(visited[i])
+        {
+            continue;
+        }   
+        int count =1;
+        for(j=i+1;j<size;j++)
+        {
+            if(array[i] == array[j])
+            {
+                count++;
+                visited[j] =1;
+            }
+        }
+        printf("The element %d has only %d occurances\n",array[i],count);
+    //  count =1;
+    }
+
+ 
+}
+
+
+int main()
+{
+    int array[] = {1,2,2,3,3,3,4,4,4,4};
+    int size= sizeof(array)/sizeof(array[0]);
+
+    count_occurances(array,size);
+    return 0;
+}
+
+
+
+
+
+
+
+/*
+   Explanation:
+Array Initialization: The array arr is initialized with some example numbers.
+Size Calculation: n determines the number of elements in the array using sizeof.
+Loop: A for loop iterates through each element in the array.
+Comparison: The if statement checks if the current element matches the target value.
+Counter: If there's a match, the count variable is incremented.
+Output: Finally, the count is printed.
+Replace the array and target value with your desired values to customize the program.
+
+
+Tracking Visited Elements:
+A visited array of the same size as the input array is used to mark elements that have already been processed.
+Outer Loop:
+Iterates through each element in the array.
+Inner Loop:
+For every unvisited element, counts its occurrences in the rest of the array.
+Mark Visited:
+When a match is found, marks the duplicate element in the visited array.
+Output:
+Prints the count for each unique element.
+
+The line visited[j] = 1; in the code serves to mark the element at index j as "visited" so that it won't be counted again when processing other elements in the array.
+
+Why is it needed?
+When counting occurrences of each element, the program encounters duplicates. To avoid re-counting these duplicates, the visited array is used as a flag to indicate whether an element at a specific index has already been processed.
+
+How it works:
+Initialization:
+
+At the beginning of the function, visited is initialized to 0 for all elements.
+visited[i] = 0 means the element at index i has not been processed yet.
+Marking as visited:
+
+Inside the inner loop, when a duplicate is found (arr[i] == arr[j]), the program sets visited[j] = 1.
+This tells the program that the element at index j has already been counted as part of the occurrences of arr[i].
+Skipping visited elements:
+
+In the outer loop, the line if (visited[i]) continue; ensures that the program skips any element that has already been processed.
+Example Walkthrough:
+Suppose the array is {1, 2, 3, 2, 1}:
+Start with visited = {0, 0, 0, 0, 0}.
+Outer loop begins with i = 0 (value 1):
+Inner loop finds arr[0] == arr[4], so visited[4] = 1 (mark index 4 as visited).
+Next, i = 1 (value 2):
+Inner loop finds arr[1] == arr[3], so visited[3] = 1 (mark index 3 as visited).
+When i = 4, the program skips the element because visited[4] = 1.
+
+                                                                                                                                                                                          47,0-1        77%
+
+                                              

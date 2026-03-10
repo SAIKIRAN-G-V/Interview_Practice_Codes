@@ -1,0 +1,190 @@
+In PCs, bootstrap refers to the small code that loads the OS kernel.
+
+🧱 Typical flow:
+
+1 BIOS/UEFI runs after power-on.
+
+2 BIOS loads the Boot Sector (512 bytes on disk).
+
+3 Boot Sector contains a bootstrap loader (very tiny program).
+
+4 Bootstrap loader loads a more powerful bootloader (e.g., GRUB).
+
+5 Bootloader loads the OS kernel (e.g., Linux, Windows).
+
+🔧 1. Software Bootstrapping
+🔁 What it means:
+Software bootstrapping refers to the process of building a complex system starting from a very simple or minimal base, often growing the system step by step.
+
+📌 Examples:
+✅ Example 1: Linux Boot Process
+Starts from a tiny bootstrap loader (in MBR).
+
+Loads a more capable bootloader (like GRUB).
+
+GRUB loads the Linux kernel.
+
+The kernel loads init/systemd.
+
+Finally, it launches full user-space apps.
+
+So, the OS starts from nothing → tiny loader → full system. This is bootstrapping.
+
+✅ Example 2: Web Applications
+In web dev (like React, Angular):
+
+A small loader script (usually index.html with a few <script> tags) loads your large app bundle dynamically.
+
+The app fetches components, builds UI, and runs.
+
+That small script that starts the whole app is a form of software bootstrap.
+
+🎯 Key Idea:
+Software bootstrapping is the process of growing complexity from a simple starting point.
+
+🧠 2. Compiler Bootstrapping
+🛠️ What it means:
+Compiler bootstrapping is the process of writing a compiler in the same language it is meant to compile.
+
+📌 Why Do It?
+Let’s say you're making a compiler for language X. You:
+
+First write a simple version in another language (like C).
+
+Then, you rewrite the compiler in language X itself.
+
+Finally, you use the first compiler to compile the new one!
+
+This is bootstrapping the compiler.
+
+✅ Example: GNU C Compiler (GCC)
+Early versions of GCC were built using existing C compilers.
+
+Eventually, GCC was used to compile itself.
+
+This ensures that future versions of the compiler are independent and self-hosting.
+
+🎯 Key Idea:
+Compiler bootstrapping = a compiler compiling itself, usually after an initial version is built using another compiler.
+
+🧾 Summary Table
+Type	Meaning	Example
+Software Bootstrapping	Starting a full system from minimal code	Linux boot process, Web app loading
+Compiler Bootstrapping	Compiler compiles itself using itself	GCC written in C, compiles its own code
+
+📂 Types of Partitions
+1. Primary Partition
+Max 4 per disk (with MBR).
+
+Can be used to boot OS.
+
+One of them can be marked as active (bootable).
+
+2. Extended Partition
+Created if you need more than 4 partitions (MBR limit).
+
+Only one extended partition per disk.
+
+Cannot store data directly — acts like a container.
+
+3. Logical Partition
+Created inside an extended partition.
+
+You can have many logical partitions.
+
+Used to store data or install non-boot OS.
+
+🧭 Partitioning Schemes
+✅ 1. MBR (Master Boot Record) – Older, widely supported
+Max 4 primary partitions, or 3 primary + 1 extended.
+
+Partition size limit: up to 2 TB.
+
+Stores bootloader in first 512 bytes.
+
+✅ 2. GPT (GUID Partition Table) – Modern standard
+Supports 128 partitions.
+
+Each partition can be > 2 TB.
+
+Used in UEFI-based systems.
+
+Includes redundancy & CRC checks.
+
+🧮 How Partitions Are Organized
+sql
+Copy
+Edit
+Disk Layout (MBR):
++---------------------+
+| MBR (512 bytes)     | ← Bootloader + Partition Table
++---------------------+
+| Primary Partition 1 |
++---------------------+
+| Primary Partition 2 |
++---------------------+
+| Extended Partition  |
+|  +----------------+ |
+|  | Logical Part 1 | |
+|  | Logical Part 2 | |
+|  +----------------+ |
++---------------------+
+📁 File Systems Inside Partitions
+Each partition is formatted with a file system like:
+
+OS	File System
+Windows	NTFS, FAT32, exFAT
+Linux	ext4, xfs, btrfs
+macOS	APFS, HFS+
+
+🧰 Tools to Manage Partitions
+Windows: Disk Management, diskpart
+
+Linux: fdisk, gdisk, parted, gparted
+
+Graphical: GParted (Linux GUI), EaseUS, MiniTool
+
+🔍 How the System Knows the Active Partition
+✅ In MBR (Master Boot Record) Partitioning
+When using MBR:
+
+🧱 1. MBR Structure
+The first 512 bytes of a hard disk (sector 0) is the MBR. It contains:
+
+The bootloader (first 446 bytes)
+
+The Partition Table (next 64 bytes)
+
+A boot signature (last 2 bytes: 0x55AA)
+
+📄 Partition Table Entries (64 bytes)
+Holds up to 4 entries (one per partition)
+
+Each entry is 16 bytes and contains:
+
+Partition type
+
+Start address
+
+Size
+
+Bootable flag (1 byte) ← This is key!
+
+✅ The Active Partition is identified by:
+A flag set to 0x80 in its entry of the MBR partition table
+
+The others will have 0x00.
+
+🔁 Boot Process:
+BIOS/UEFI reads the MBR from sector 0.
+
+BIOS scans the partition table.
+
+It finds the entry with the bootable flag = 0x80.
+
+It loads the boot sector of that partition into memory.
+
+It executes the code → this usually loads the OS bootloader (e.g., GRUB, Windows Boot Manager).
+
+
+

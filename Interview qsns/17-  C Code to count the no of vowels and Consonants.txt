@@ -1,0 +1,34 @@
+// Code to count the no of vowels and consonants
+#include <stdio.h>
+void check_no_vow_cons(char *string)
+{
+    int vow_count, cons_count;
+    char *temp = string;                // save original pointer
+    while(*string)
+    {
+        char ch = *string;
+        if(ch >= 'A' && ch<='Z')
+            ch +=32;             // conver to lower case
+        
+        if(ch >='a' && ch <='z')
+        {
+            if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+                vow_count++;
+            else
+                cons_count++;
+        }
+        string++;
+        
+    }
+    
+    printf("The Vowels Count = %d\n", vow_count);
+    printf("The Consonants Count = %d\n", cons_count);
+    printf("The string is %s\n", temp);
+}
+
+int main()
+{
+    char string[]="kavya";
+    check_no_vow_cons(string);
+    return 0;
+}

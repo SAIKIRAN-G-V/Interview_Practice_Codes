@@ -1,0 +1,33 @@
+// C Code to check no. of set bits
+
+#include<stdio.h>
+int main()
+{
+    int num=0;
+    int count= 0;
+    while(num!=0)
+    {
+        if(num& 1)
+        count++;
+        num>>=1;
+    }
+    printf("Count= %d\n", count);
+    return 0;
+}
+
+// C code to check the no. of trailing 0's /clear bits
+
+#include<stdio.h>
+int main()
+{
+    int num=512;
+    int count= 0;
+    while(num!=0)
+    {
+        if((num& 1)==0)
+        count++;
+        num>>=1;
+    }
+    printf("Count= %d\n", count);
+    return 0;
+}

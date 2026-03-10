@@ -1,0 +1,25 @@
+// Swap ith and jth bits of a number 
+
+#include<stdio.h>
+
+int swap_ith_jth_bits(int num, int i, int j)
+{
+    int a,b;
+    // extact ith and jth bits from num
+    a= (num>>(i-1)&1);
+    b= (num>>(j-1)&1);
+  //store the xored value in a temp var (we xoring to manipulate the bits if its 1 it become 0 and vice versa) 
+    int temp = a^b;
+    
+    //xor with num and shift back to its original position
+    num= num ^(temp<<(i-1));
+    num= num ^(temp<<(j-1));
+    
+    return num;
+}
+int main()
+{
+    int num=57, i=2,j=5;
+    printf("The result after swapping is: %d\n",swap_ith_jth_bits(num,i,j));
+    return 0;
+}

@@ -1,0 +1,34 @@
+//code print the repeated letters in two strings
+
+#include <stdio.h>
+
+// Function to print matching letters
+void print_matching_letters(char *str1, char *str2) {
+    int found = 0; // Flag to check if matches are found
+
+    // Traverse through str1
+    for (char *s1 = str1; *s1 != '\0'; s1++) {
+        // Traverse through str2
+        for (char *s2 = str2; *s2 != '\0'; s2++) {
+            if (*s1 == *s2) {
+                printf("Matching letter: %c\n", *s1);
+                *s2 = '\0'; // Mark this character as used
+                found = 1;
+                break; // Stop searching for the current character
+            }
+        }
+    }
+
+    if (!found) {
+        printf("No matching letters found.\n");
+    }
+}
+
+int main() {
+    char str1[] = "sai";
+    char str2[] = "sai";
+
+    print_matching_letters(str1, str2);
+
+    return 0;
+}

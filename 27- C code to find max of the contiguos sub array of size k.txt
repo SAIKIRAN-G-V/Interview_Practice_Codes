@@ -1,0 +1,120 @@
+// C code to find max of the contiguous sub array
+#include <stdio.h>
+int max_sum_subarray(int arr[], int size, int k)
+{
+    int max_sum=0;
+    int window_sum=0;
+    //if k size is greater than the array then return 0
+    if(size< k)
+    {
+        printf("The K size is greater than Array \n");
+        return 0;
+    }
+    
+    //first calculating the max of first window of size k (i,e sum of first k int)
+    for(int i=0;i<k;i++)
+    {
+        window_sum += arr[i];
+    }
+    
+    //now need slide window store next element of array and delete the first element of the window
+    max_sum=window_sum;
+    for(int i=k;i<size;i++)
+    {
+        window_sum += arr[i] - arr[i-k];
+        if(window_sum > max_sum)
+        {
+            max_sum = window_sum;
+        }
+    }
+    
+    return max_sum;
+}
+
+
+int main(){
+int array[6]={1,2,3,4,5,6};
+int size= sizeof(array)/sizeof(array[0]);
+int k;
+printf("Enter the size of sub array to be summed\n");
+scanf("%d", &k);
+int res= max_sum_subarray(array,size,k);
+printf("The max contiguous sub array sum is %d\n", res);
+return 0;
+}
+
+
+
+/*
+arr = [2, 1, 5, 1, 3, 2]
+n = 6, k = 3
+Step 1: Initial Window (before the loop starts)
+First window = first k = 3 elements → [2, 1, 5]
+
+window_sum = 2 + 1 + 5 = 8
+
+max_sum = 8
+
+So at the beginning:
+
+makefile
+Copy code
+Window: [2, 1, 5]
+Sum = 8
+Max sum = 8
+Step 2: Iterations of the loop
+The loop runs for i = k to n-1 → i = 3, 4, 5
+
+At each step:
+
+ini
+Copy code
+window_sum = window_sum + (new incoming element) - (old outgoing element)
+Iteration 1 → i = 3
+Incoming element = arr[3] = 1
+
+Outgoing element = arr[3 - 3] = arr[0] = 2
+
+Update sum:
+window_sum = 8 + 1 - 2 = 7
+
+Compare: max_sum = max(8, 7) = 8
+
+👉 Window now = [1, 5, 1], sum = 7
+
+Iteration 2 → i = 4
+Incoming element = arr[4] = 3
+
+Outgoing element = arr[4 - 3] = arr[1] = 1
+
+Update sum:
+window_sum = 7 + 3 - 1 = 9
+
+Compare: max_sum = max(8, 9) = 9
+
+👉 Window now = [5, 1, 3], sum = 9
+
+Iteration 3 → i = 5
+Incoming element = arr[5] = 2
+
+Outgoing element = arr[5 - 3] = arr[2] = 5
+
+Update sum:
+window_sum = 9 + 2 - 5 = 6
+
+Compare: max_sum = max(9, 6) = 9
+
+👉 Window now = [1, 3, 2], sum = 6
+
+Step 3: Final Answer
+Loop ends.
+max_sum = 9 ✅
+
+Clear Table View
+Iteration (i)	Incoming arr[i]	Outgoing arr[i-k]	New Window	Window Sum	Max Sum
+Start	-	-	[2, 1, 5]	8	8
+3	1	2	[1, 5, 1]	7	8
+4	3	1	[5, 1, 3]	9	9
+5	2	5	[1, 3, 2]	6	9
+
+*/

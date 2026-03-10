@@ -1,0 +1,23 @@
+#include<stdio.h>
+#include<string.h>
+int binary_decimal(const char *binary)
+{
+    int result=0;
+    int len=strlen(binary);
+    for(int i=0;i<=len;i++)
+    {
+    if(binary[i] == '1')
+    {
+        result = result+(1<<(len-1-i));
+    }
+    }
+    return result;
+}
+
+int main()
+{
+    char binary[] = "1100";
+    int  res=binary_decimal(binary);
+    printf("The decimal no. is: %d", res);
+    return 0;
+}

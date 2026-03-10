@@ -1,0 +1,11 @@
+#include<stdio.h>
+
+int main()
+{
+int num=12;
+for(int i=31; i>=0;i--)
+{
+    
+printf("%d",(num & (1<<i))?1:0);
+}
+}

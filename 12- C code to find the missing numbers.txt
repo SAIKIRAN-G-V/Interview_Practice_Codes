@@ -1,0 +1,36 @@
+#include<stdio.h>
+// function to print the missing numbers
+void find_missing_num(int array[], int size)
+{
+    // if number is present store it as 1 in present[] array
+    int present[10] = {0};
+    int i;
+    for(i=0; i<size; i++)
+    {   
+        if(array[i] >=0 && array[i]<= 9)
+        {
+            present[array[i]] =1;               // the numbber at index i in array that position is atored as 1 in present array[]
+        }
+    }   
+
+    // print the missing numbers
+    printf("The missing numbers are: ");
+    for(int i=0;i<=9;i++)
+    {   
+        if(present[i] ==0)
+        {
+            printf("%d ",i);
+        }
+    }   
+    printf("\n");
+    
+}
+int main()
+{
+    int numbers[]= {5,5,5,6,8,1,1,1,5,2,4,2,2,9,2,1,0,3,6};
+    int size= sizeof(numbers)/sizeof(numbers[0]);
+
+    find_missing_num(numbers, size);
+    return 0;
+}
+

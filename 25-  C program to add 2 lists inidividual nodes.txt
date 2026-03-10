@@ -1,0 +1,120 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+#include<stdlib.h>
+typedef struct Node
+{
+    int Data;
+    struct Node* Next;
+}sll;
+
+struct Node* Head1=NULL;
+struct Node* Head2=NULL;
+struct Node* Head3=NULL;
+
+//function to create a new node
+sll* create_node(int data)
+{
+    sll* New= (sll*)malloc(sizeof(sll));
+    if(New == NULL)
+    {
+        printf("Unable to Create Newnode Error\n");
+        exit(1);
+    }
+    New->Data = data;
+    New->Next = NULL;
+    
+    return New;
+}
+
+// function to add a node at last
+void add_last(sll **head, int Value)
+{
+    sll* Newnode= create_node(Value);
+    //if list is empty add node to head
+    if(*head == NULL)
+    {
+        *head = Newnode;
+        return;
+    }
+    sll *temp = *head;
+    //Traverse till last
+    while(temp->Next !=NULL)
+    {
+        temp = temp->Next;
+    }
+    temp->Next = Newnode;
+}
+
+void print_list(sll* head)
+{
+    sll*  temp = head;
+    
+    while(temp!= NULL)
+    {
+        printf("%d ", temp->Data);
+        temp = temp->Next;
+    }
+    printf("\n");
+}
+
+//Function to  add each node and push to 3rd list
+void sum_list(sll  ** head1, sll** head2)
+{
+    sll* temp1 = *head1;
+    sll* temp2 = *head2;
+    
+    //When both list are empty
+    if(temp1 == NULL && temp2== NULL)
+    {
+        printf("Both List are Empty. Can't sum\n");
+        return;
+    }
+
+    //When both list are full
+    while(temp1!= NULL && temp2!= NULL)
+    {
+        int sum = temp1->Data + temp2->Data;
+        add_last(&Head3, sum);           // add the numbers first and then update the temp1 and temp2 so that value will be held and pushed on to the list 
+        temp1 = temp1->Next;
+        temp2 = temp2->Next;
+    }
+
+    //edge case when list 1 is longer 
+    while(temp1 != NULL)                  
+    {
+        add_last(&Head3,temp1->Data);
+        temp1= temp1->Next;
+    }
+    
+
+    while(temp2 != NULL)
+    {
+        add_last(&Head3,temp2->Data);
+        temp2= temp2->Next;
+    }
+}
+
+int main() {
+   //  Write C code here
+ // printf("Try programiz.pro");
+    add_last(&Head1,10);
+    add_last(&Head1,20);
+   add_last(&Head1,30);    
+    
+    print_list(Head1);
+       printf("\n");
+ 
+    add_last(&Head2,10);
+    //add_last(&Head2,20);
+    add_last(&Head2,30);    
+    
+    print_list(Head2);
+           printf("\n");
+
+    sum_list(&Head1, &Head2);
+
+    print_list(Head3);
+
+
+    return 0;
+}

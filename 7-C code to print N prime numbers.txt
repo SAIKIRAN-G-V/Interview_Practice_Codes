@@ -1,0 +1,47 @@
+// programs/prime_series.
+
+
+
+
+#include<stdio.h>
+int check_prime(int num)
+{
+    if(num<2)
+        return 0;
+    for(int i=2; i*i<=num;i++)
+    {   
+        if(num%i == 0)
+            return 0;
+    }   
+    return 1;
+}
+
+
+void print_primes(int limit)
+{
+
+    int count=0;    
+    int num=2;
+    while(limit)
+    {   
+        if(check_prime(num))
+        {
+            printf("%d ", num);
+            //count++;
+            limit--;
+        }
+        num++;
+    }   
+    printf("\n");
+}
+
+
+int main()
+{
+    int limit;
+    printf("Enter the limit till where prime numbers to be printed:\n");
+    scanf("%d",&limit);
+
+    print_primes(limit);
+    return 0;
+}

@@ -1,0 +1,40 @@
+// Program to find the second largest number
+#include<stdio.h>
+
+int main()
+{
+    int a=1020,b=2000,c=300;
+    if((a>b && a<c) || (a>c && a<b))
+    printf("a- %d is 2nd largest\n", a);
+    else if((b>a && b<c) || (b>c && b<a))
+    printf("b- %d is second largest\n", b);
+    else
+    printf("c- %d is second largest\n", c);
+    return 0;
+}
+
+/*
+Macro
+#define SECOND_LARGEST(a, b, c)            \
+({                                        \
+    int _a = (a);                          \
+    int _b = (b);                          \
+    int _c = (c);                          \
+    int _max, _second;                    \
+                                          \
+    _max = (_a > _b) ? _a : _b;            \
+    _second = (_a > _b) ? _b : _a;         \
+                                          \
+    if (_c > _max)                         \
+    {                                     \
+        _second = _max;                   \
+        _max = _c;                        \
+    }                                     \
+    else if (_c > _second)                \
+    {                                     \
+        _second = _c;                     \
+    }                                     \
+                                          \
+    _second;                              \
+})
+*/

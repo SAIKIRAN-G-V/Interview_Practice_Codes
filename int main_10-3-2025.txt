@@ -1,0 +1,18 @@
+int main()
+  8 {
+  9   char read_string[100];
+ 10   char string[100];
+ 11   printf("Enter a string:\n");
+ 12   fgets(read_string,sizeof(read_string),stdin);
+ 13   
+ 14   int length_prev;
+ 15   int length_next;
+ 16   char *token;
+ 17   while(read_string != NULL)
+ 18   {
+ 19       token = strtok(read_string, " ");
+ 20    
+ 21   }
+ 22   
+ 23   return 0;
+ 24 }

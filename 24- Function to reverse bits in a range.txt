@@ -1,0 +1,34 @@
+	// Function to reverse bits in a range
+unsigned int reverseBitsInRange(unsigned int num, unsigned int start, unsigned int end) {
+    // Calculate the number of bits to reverse
+    unsigned int count = end - start + 1;
+
+    // Extract the bits in the specified range
+    unsigned int mask = ((1 << count) - 1) << start;
+    unsigned int bits = (num & mask) >> start;
+
+    // Reverse the extracted bits
+    unsigned int reversedBits = 0;
+    while (bits) {
+        reversedBits = (reversedBits << 1) | (bits & 1);
+        bits >>= 1;
+    }
+
+    // Clear the original bits in the range
+    num &= ~mask;
+
+    // Insert the reversed bits
+    num |= reversedBits << start;
+
+    return num;
+}
+
+int main() {
+    unsigned int num = 0b11010110; // Example number
+    unsigned int start = 2; // Start position (0-indexed)
+    unsigned int end = 5; // End position (0-indexed)
+
+    unsigned int result = reverseBitsInRange(num, start, end);
+    printf("Result: %u\n", result);
+
+    return 0;

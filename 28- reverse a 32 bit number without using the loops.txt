@@ -1,0 +1,102 @@
+During one of interviews, I was asked a question that seemed simple at first glance: 
+“Can you reverse the bits of a 32-bit integer?” 
+
+As an embedded engineer, I’ve worked with registers and bit manipulation, so I quickly wrote a loop-based solution. 
+It worked perfectly — until the interviewer smiled and said: “Good. But can you do it faster, without using a loop?” 
+---
+
+My First Approach — The Simple Loop
+
+uint32_t reverseBits(uint32_t n) {
+ uint32_t rev = 0;
+ for (int i = 0; i < 32; i++) {
+ rev <<= 1; // shift result left
+ rev |= (n & 1); // copy LSB
+ n >>= 1; // move to next bit
+ }
+ return rev;
+}
+
+This solution works and is easy to understand, but it executes 32 iterations, which can be costly in a real-time or timing-sensitive firmware routine.
+
+The interviewer then dropped a hint: 
+“Try swapping… 16, 8, 4, 2, 1-bit pairs.”
+
+That hint was the key.
+---
+
+The Hint That Changed Everything
+
+Instead of looping through all 32 bits, we can swap groups of bits using masks and bitwise shifts. The idea is simple but powerful:
+
+1. Swap the left and right halves (16 bits each).
+2. Then swap 8-bit bytes.
+3. Then 4-bit nibbles.
+4. Then 2-bit pairs.
+5. Finally, individual bits.
+
+---
+
+The Optimized Bitwise Swapping Method
+
+uint32_t reverseBits(uint32_t n) {
+ n = (n >> 16) | (n << 16);
+ n = ((n & 0xFF00FF00) >> 8) | ((n & 0x00FF00FF) << 8);
+ n = ((n & 0xF0F0F0F0) >> 4) | ((n & 0x0F0F0F0F) << 4);
+ n = ((n & 0xCCCCCCCC) >> 2) | ((n & 0x33333333) << 2);
+ n = ((n & 0xAAAAAAAA) >> 1) | ((n & 0x55555555) << 1);
+ return n;
+}
+
+Each line progressively swaps smaller groups of bits, moving every bit toward its mirror position.
+
+---
+
+Step-by-Step Visualization
+
+Step>Mask>What It Swaps
+
+1>No Mask >Swap 16-bit halves
+2>0xFF00FF00 >Swap 8-bit bytes
+3>0xF0F0F0F0 >Swap 4-bit nibbles
+4>0xCCCCCCCC >Swap 2-bit pairs
+5>0xAAAAAAAA>Swap individual bits
+
+
+After the fifth step, every bit is reversed — with no loops, no branching, and no look-up tables.
+
+
+---
+
+Why It’s Fast
+
+Constant time – Fixed number of operations.
+
+Pure bitwise operations – Extremely fast on embedded CPUs.
+
+No branching or memory access – Perfect for deterministic timing.
+
+Portable – Works across any 32-bit microcontroller.
+
+---
+
+Where It’s Used in Embedded Systems
+
+Communication Protocols: 
+Some protocols (like UART framing) transmit LSB-first, requiring bit order reversal for correct data alignment.
+
+CRC and Checksum Calculations: 
+Hardware CRC units sometimes operate in reversed bit order;
+
+MCU Peripheral Configuration: 
+In certain registers, bits represent flags in reverse order
+---
+
+Final Takeaway
+
+That method taught me something deeper than just bit reversal. 
+
+In embedded systems, optimization often comes down to bit-level thinking. 
+Sometimes, performance gains don’t come from fancy logic but from clever bitwise manipulation.
+
+Think in bits, swap right!

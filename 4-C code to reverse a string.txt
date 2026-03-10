@@ -1,0 +1,93 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+#include<string.h>
+
+char *my_strrev(char *str)
+{
+    int l=strlen(str);
+  //  char *start =str;
+    //char *end   = str+l-;
+    char temp;
+    for(int i=0;i<(l)/2;i++)
+    {
+        temp=str[i];
+        str[i]=str[l-1-i];
+        str[l-1-i]=temp;
+        
+        //start++;
+        //end--;
+    }
+    printf("%s",str);
+}
+
+int main() {
+    
+    char str1[]="saikiran";
+    
+    my_strrev(str1);
+    return 0;
+}
+
+
+
+#include <stdio.h>  
+#include <string.h>  
+  
+// function definition of the revstr()  
+void revstr(char *str1)  
+{  
+    // declare variable  
+    int i, len, temp;  
+    len = strlen(str1); // use strlen() to get the length of str string  
+      
+    // use for loop to iterate the string   
+    for (i = 0; i < len/2; i++)  
+    {  
+        // temp variable use to temporary hold the string  
+        temp = str1[i];  
+        str1[i] = str1[len - i - 1];  
+        str1[len - i - 1] = temp;  
+    }  
+}  
+      
+    int main()  
+    {  
+        char str[50]; // size of char string  
+        printf (" Enter the string: ");  
+        gets(str); // use gets() function to take string  
+          
+        printf (" \n Before reversing the string: %s \n", str);  
+          
+        // call revstr() function   
+        revstr(str);  
+        printf (" After reversing the string: %s", str);  
+    }  
+
+
+/*
+
+#include<stdio.h>
+void reverse(char *s)
+{
+    char *start = s;
+    char *end = s;
+
+    while (*end) end++;   // move to '\0'
+    end--;                // last char
+
+    while (start < end)
+    {
+        char t = *start;
+        *start++ = *end;
+        *end-- = t;
+    }
+}
+
+int main()
+{
+    char buffer[] = "saikiran";
+    reverse(buffer);
+    printf("%s", buffer);
+    return 0;
+}
+*/

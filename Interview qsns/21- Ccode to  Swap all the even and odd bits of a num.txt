@@ -1,0 +1,22 @@
+// Swap all the even and odd bits of a number 
+#include<stdio.h>
+int swap_even_odd_bits(int number)
+{
+    int result;
+    int even = number & 0xAAAAAAAA;
+    int odd  = number & 0x55555555;
+    
+    //right shift even bits
+    even >>= 1;
+    //left shift odd bits
+    odd <<=1;
+    result = even | odd ;
+    return result;
+}
+int main()
+{
+    int num =193;
+    printf("The number after swapping the even and odd bits of %d is %d\n", num, swap_even_odd_bits(num));
+    return 0;
+    
+}

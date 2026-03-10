@@ -1,0 +1,83 @@
+ #include<stdio.h>
+
+void prime(int num)
+{
+    int i,j;
+    for(i=2;i<=num;i++)
+    {   
+        int prime_flag=1;
+
+        for(j=2;j<=i/2;j++)
+        {
+            if(i%j == 0)
+            {
+                prime_flag =0; 
+                break;
+            }
+        }
+        if(prime_flag)
+        {
+            printf("%d ", i); 
+        }
+    }   
+}
+
+int main()
+{
+    int num;
+    printf("Enter a number:\n");
+    scanf("%d", &num);
+
+    prime(num);
+
+    return 0;
+
+
+}
+
+
+////////////////////////////////////////////////////
+###preferred method################
+
+
+
+#include<stdio.h>
+
+int check_prime(int num)
+{
+    if(num<2)
+        return 0;
+    for(int i=2;i*i<=num;i++)
+    {   
+        if(num%i == 0)
+            return 0;
+    }   
+    return 1;
+}
+
+
+void print_prime(int n)
+{
+    int limit=2;
+    while(limit<=n)
+    {
+        if(check_prime(limit))
+        {
+            printf("%d", limit);
+        }
+        limit++;
+
+    }
+//  printf("\n");
+
+}
+
+
+int main()
+{
+    int limit;
+    printf("Enter the limit upto which prime no.s to print\n");
+    scanf("%d", &limit);
+    print_prime(limit);
+    return 0;
+

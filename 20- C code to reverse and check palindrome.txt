@@ -1,0 +1,31 @@
+#include<stdio.h>
+
+int reverse_num(int num)
+{
+    int r_num=0,rem, temp= num;
+    while(num!=0)
+    {
+        rem = num%10;
+        r_num = r_num*10 + rem;
+        num =num/10;
+    }
+    return r_num;
+}
+int check_palindrome(int num)
+{
+    int rev_num= reverse_num(num);
+    if(num == rev_num)
+    {
+        printf("It is a palindrome\n");
+    }
+    else
+    printf("Not a plaindrome\n");
+}
+int main()
+{
+    int num =1234321;
+    int res= reverse_num(num);
+    printf("The reversed number of %d is %d\n", num,res);
+    check_palindrome(num);
+    return 0;
+}

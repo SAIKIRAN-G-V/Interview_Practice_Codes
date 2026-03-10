@@ -1,0 +1,68 @@
+#include <stdio.h>
+
+#define SIZE 5        // 4 usable slots (1 always empty)
+
+int buffer[SIZE];
+int head = 0;         // write index
+int tail = 0;         // read index
+
+int isEmpty() {
+    return head == tail;
+}
+
+int isFull() {
+    return (head + 1) % SIZE == tail;
+}
+
+void enqueue(int data) {
+    if (isFull()) {
+        printf("Buffer FULL\n");
+        return;
+    }
+    buffer[head] = data;
+    head = (head + 1) % SIZE;
+}
+
+int dequeue() {
+    if (isEmpty()) {
+        printf("Buffer EMPTY\n");
+        return -1;
+    }
+    int val = buffer[tail];
+    tail = (tail + 1) % SIZE;
+    return val;
+}
+
+void printBuffer() {
+    printf("Buffer: ");
+    int i = tail;
+    while (i != head) {
+        printf("%d ", buffer[i]);
+        i = (i + 1) % SIZE;
+    }
+    printf("\n");
+}
+
+int main() {
+
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    enqueue(40); // 4th entry (full now)
+
+    printBuffer();
+
+    printf("Dequeued: %d\n", dequeue());
+    printf("Dequeued: %d\n", dequeue());
+    printf("Dequeued: %d\n", dequeue());
+
+    printBuffer();
+
+    enqueue(50);
+    enqueue(60); // wrap-around
+
+    printBuffer();
+
+    return 0;
+}
+

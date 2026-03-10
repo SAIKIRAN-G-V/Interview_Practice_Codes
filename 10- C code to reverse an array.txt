@@ -1,0 +1,46 @@
+#include<stdio.h>
+
+int *reverse_array(int array[], int size)
+{
+	int temp=0;
+	for(int i=0; i< (size/2); i++)
+	{
+		temp=array[i];
+		array[i] = array[size-i-1];
+		array[size-i-1]=temp;
+	}
+	printf("\n");
+	return array;
+}
+
+void print_array(int *ret_array,int size)
+{
+	for(int i=0; i<size;i++)
+	{
+		printf("%d ", ret_array[i]);
+	}
+	printf("\n");
+}
+
+
+int main()
+{
+	int array[] ={1,2,3,4,5,6};
+
+	int size= sizeof(array)/sizeof(array[0]);
+
+	printf("The array before reversing\n");
+
+	print_array(array,size);
+	
+	int*ptr = reverse_array(array,size);
+
+
+	printf("The array after reversing\n");
+
+	print_array(ptr, size);
+
+
+
+	return 0;
+}

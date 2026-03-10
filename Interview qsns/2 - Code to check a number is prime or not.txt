@@ -1,0 +1,25 @@
+// CHeck a number is prime or not
+
+#include <stdio.h>
+int check_prime(int num)
+{
+    if(num<2)
+    return 0;
+    for(int i=2; i*i <=num; i++)
+    {
+        if(num%i == 0)
+        return 0;
+    }
+        return 1;
+    
+}
+int main() {
+    // Write C code here
+    int a = 22;
+    if(check_prime(a))
+    printf("%d is prime", a);
+    else
+        printf("%d is not prime", a);
+
+    return 0;
+}

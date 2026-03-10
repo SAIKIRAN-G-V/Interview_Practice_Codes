@@ -1,0 +1,41 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+int rev_num(int num)
+{
+    int rev=0;
+    while(num)
+    {
+    rev = (rev << 1) | (num &1);
+    num >>= 1;
+    }
+    return rev;
+}
+int rev_pos(int start, int end, int num)
+{
+    //extract bits of particualr postion
+    int bits_extract;
+     bits_extract = num;
+  int bits = (end - start) + 1;
+   int  mask = ((1<<(bits))-1) << start;
+    bits_extract &= mask;
+    bits_extract >>= start;
+    printf("%d\n", bits_extract);
+    //rev the extracted bits
+    int rev_ret = rev_num(bits_extract);
+    printf("%d\n",rev_ret);
+    
+    // clear the bit positions of num
+    num &= ~(mask);
+    printf("%d\n", num);
+    
+    // replace the cleared position with rev number 
+    num |= (rev_ret << start);
+    return num;
+}
+int main() {
+    
+   int ret =rev_pos(3,5,242);
+    printf("%d\n", ret);
+
+    return 0;
+}

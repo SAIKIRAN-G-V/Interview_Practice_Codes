@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+int my_atoi(const char *str)
+{
+    int result = 0;
+    int sign = 1;
+
+    // Skip leading whitespaces
+    while (*str == ' ' || *str == '\t' || *str == '\n')
+        str++;
+
+    // Handle optional sign
+    if (*str == '-') {
+        sign = -1;
+        str++;
+    } else if (*str == '+') {
+        str++;
+    }
+
+    // Convert digits
+    while (*str >= '0' && *str <= '9') 
+//add header ctype.h
+// while(*str != '\0' && isdigit(*str)) 
+{
+        result = result * 10 + (*str - '0');
+        str++;
+    }
+
+    return sign * result;
+}
+
+
+int main(void)
+{
+    printf("%d\n", my_atoi("1234"));     // 1234
+    printf("%d\n", my_atoi("-567"));     // -567
+    printf("%d\n", my_atoi("   42"));    // 42
+    printf("%d\n", my_atoi("12abc"));    // 12
+
+    return 0;
+}

@@ -1,0 +1,22 @@
+// string copy
+#include <stdio.h>
+#include <string.h>
+char *my_strcpy(char *dest, const char*src)
+{
+    char *temp =dest;      //save string address
+    while(*src)
+    {
+        *dest++=*src++;     
+    }
+    *dest = '\0';                 // copy null character 
+    return temp;                  // return original dest
+}
+int main() {
+    // Write C code here
+    
+    char string[]= "sk";
+    char dest[100];
+    my_strcpy(dest, string);
+    printf("%s", temp);
+    return 0;
+}

@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+unsigned int clear_msb(unsigned int x) {
+    // Calculate total number of bits in x (typically 32 bits for unsigned int)
+    int bits = sizeof(x) * 8;
+
+    // Create a mask with MSB = 0 and others = 1
+    unsigned int mask = ~(1U << (bits - 1));
+
+    return x & mask;
+}
+
+int main() {
+    unsigned int num = 0x8F; // 10001111 in binary
+    printf("Before: 0x%X\n", num);
+    num = clear_msb(num);
+    printf("After:  0x%X\n", num); // Expected: 0x0F
+    return 0;
+}

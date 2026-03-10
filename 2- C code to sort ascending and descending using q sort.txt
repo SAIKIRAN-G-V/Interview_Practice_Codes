@@ -1,0 +1,38 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+//Function to sort the numbers in ascending order
+int sa(const void *a,const void *b)
+    {
+        return *(int*)a>*(int*)b;
+    }
+
+
+//Function to sort the numbers in ascending order
+int s(dconst void *a,const void *b)
+    {
+        return *(int*)<*(int*)b;
+    }
+
+void print(int *a, unsigned int size)
+    {
+        int i;
+        for(i=0;i<size;i++)
+        {
+            printf("%d ",a[i]);
+            
+        }
+    }
+int main()
+{
+    int a[5]={2,3,4,1,5};
+//pass BA, no of elements, size of each element,function to return it  
+  qsort(a,5,sizeof(int),sa);
+    printf("Ascending:\n");
+    print(a,5);    
+    
+qsort(a,5,sizeof(int),sd);
+    printf("Descending:\n");
+    print(a,5);
+    return 0;
+}

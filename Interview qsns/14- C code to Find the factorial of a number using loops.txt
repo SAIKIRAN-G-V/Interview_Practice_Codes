@@ -1,0 +1,19 @@
+//Find the factorial of a number using loops
+#include <stdio.h>
+int factorial(int n)
+{
+    int fact =1;
+    if(n<=1)
+    return fact;
+    for(int i =n; n>=1; n--)
+    {
+        fact =fact*n;
+    }
+    return fact;
+}
+
+int main() {
+   int ret = factorial(3);
+   printf("The Factorial is %d\n", ret);
+    return 0;
+}

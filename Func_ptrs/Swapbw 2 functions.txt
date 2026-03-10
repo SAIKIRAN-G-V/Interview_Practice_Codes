@@ -1,0 +1,21 @@
+#include<stdio.h>
+
+void greet_english()
+{
+    printf("This is English\n");
+}
+
+void greet_hindi()
+{
+    printf("This is Hindi\n");
+}
+
+int main()
+{
+    void(*greet)();
+    greet = greet_english;
+    greet();
+    greet= greet_hindi;
+    greet();
+    return 0;
+}

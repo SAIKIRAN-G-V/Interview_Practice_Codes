@@ -1,0 +1,93 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Node definition
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+// Create a new node
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+    return newNode;
+}
+
+// Append node at end
+void append(struct Node** head, int data) {
+    struct Node* newNode = createNode(data);
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+    struct Node* temp = *head;
+    while (temp->next)
+        temp = temp->next;
+    temp->next = newNode;
+}
+
+// Delete k-th node from end
+void deleteKthFromEnd(struct Node** head, int k) {
+    struct Node *fast = *head, *slow = *head;
+    struct Node *prev = NULL;
+
+    // Move fast k steps ahead
+    for (int i = 0; i < k; i++) {
+        if (fast == NULL) return; // k is larger than list length
+        fast = fast->next;
+    }
+
+    // If fast is NULL, we need to delete head
+    if (fast == NULL) {
+        struct Node* temp = *head;
+        *head = (*head)->next;
+        free(temp);
+        return;
+    }
+
+    // Move both pointers
+    while (fast->next) {
+        fast = fast->next;
+        prev = slow;
+        slow = slow->next;
+    }
+
+    // Delete the node
+    prev = slow;
+    struct Node* temp = slow->next;
+    slow->next = slow->next->next;
+    free(temp);
+}
+
+// Print linked list
+void printList(struct Node* head) {
+    while (head) {
+        printf("%d", head->data);
+        if (head->next) printf(" -> ");
+        head = head->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+
+    // Creating linked list: 1 -> 3 -> 7 -> 5 -> 10 -> 4 -> 1
+    int values[] = {1, 3, 7, 5, 10, 4, 1};
+    for (int i = 0; i < 7; i++) {
+        append(&head, values[i]);
+    }
+
+    printf("Original List:\n");
+    printList(head);
+
+    int k = 3; // Change this to 5 or 7 to test other deletions
+    deleteKthFromEnd(&head, k);
+
+    printf("\nList after deleting %d-th node from end:\n", k);
+    printList(head);
+
+    return 0;
+}

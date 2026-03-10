@@ -1,0 +1,85 @@
+// C PROGRAM TO CALCULATE THE TOTOAL NO OF WORDS IN A SENTENCE
+
+#include<stdio.h>
+#include<string.h>
+int no_words_sentence(char*str)
+{
+	int count=0;
+	char *ptr = strtok(str, " ,.");
+
+	while(ptr != NULL)
+	{
+		count++;
+		ptr =strtok(NULL, " ,");
+	}
+	return count;
+}
+
+
+
+int main()
+{
+	char string[] = "I am saikiran, studying in KVSRIT college.";
+	int n =no_words_sentence(string);
+	printf("The total no. of words in sentence: %d\n", n );
+	return 0;
+}
+
+
+// mthod two iteration method
+// strtok replaces the delimiter with NULL so alter the original string but iteration dont alter the string
+/*
+#include <stdio.h>
+#include <string.h>
+
+int count_words(const char *str) {
+    int count = 0;
+    int in_word = 0; // Flag to track if we are inside a word
+
+    while (*str) {
+        if (*str == ' ' || *str == '\t' || *str == '\n') {
+            in_word = 0; // We're outside a word
+        } else if (in_word == 0) {
+            in_word = 1; // We found a new word
+            count++;
+        }
+        str++;
+    }
+
+    return count;
+}
+
+int main() {
+    char sentence[200];
+
+    printf("Enter a sentence: ");
+    fgets(sentence, sizeof(sentence), stdin); // Read input (including spaces)
+
+    // Remove newline character if present
+    sentence[strcspn(sentence, "\n")] = 0;
+
+    int word_count = count_words(sentence);
+    printf("Total words: %d\n", word_count);
+
+    return 0;
+}
+*/
+
+// can also write the code using strchr which find first occurance of a word give i/p as " " (white space)
+/*
+int count_words_strchr(const char *str) {
+    int count = 0;
+    
+    while (*str) {
+        while (*str == ' ') str++; // Skip leading spaces
+        if (*str) count++; // Found a word
+        str = strchr(str, ' '); // Find next space
+        if (!str) break; // No more spaces, exit loop
+    }
+
+    return count;
+}
+*/
+// What is Regex (Regular Expressions)?
+Regex (Regular Expressions) is a powerful pattern-matching tool used for searching, matching, and manipulating text based on defined rules.
+

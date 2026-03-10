@@ -1,0 +1,134 @@
+ // Code to remove the duplicate elements in an array
+#include <stdio.h>
+#include <string.h>
+void remove_duplicates(int array[],int size)
+{
+    
+    for(int i=0;i<size;i++){
+        for(int j=i+1;j<size;j++)
+        {
+            if(array[i] == array[j])
+            {
+                for(int k=j;k<size;k++)
+                {
+                    array[k] = array[k+1];
+                }
+                size--;
+                j--;
+            }
+        }
+    }
+    for(int i=0;i<size;i++)
+    {
+        printf("%d ",array[i]);
+    }
+}
+int main() {
+    int arr[] = {1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,2,1,5,1,1,1,4};
+    int size= ((sizeof(arr))/(sizeof(arr[0])));
+ remove_duplicates(arr,size);
+    return 0;
+}
+
+/*
+
+##################### points to remember#############################
+
+#include <stdio.h>
+#include <string.h>
+void remove_duplicates(int array[],int size)
+{
+    
+    for(int i=0;i<size;i++){
+        for(int j=i+1;j<size;j++)
+        {
+            if(array[i] == array[j])
+            {
+                for(int k=j;k<size;k++)
+                {
+                    array[k] = array[k+1];
+                }
+                size--;
+            }
+        }
+    }
+    for(int i=0;i<size;i++)
+    {
+        printf("%d ",array[i]);
+    }
+}
+int main() {
+    int arr[] = {1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,2,1,5,4};
+    int size= ((sizeof(arr))/(sizeof(arr[0])));
+ remove_duplicates(arr,size);
+    return 0;
+}
+
+Your code is very close 👍
+It works for many cases, but there is a logical bug when multiple duplicates occur consecutively.
+
+Let’s explain clearly and then fix it.
+
+❌ Problem in your code
+1️⃣ Inner shifting loop goes out of bounds
+
+You wrote:
+
+for(int k=j; k<size; k++)
+{
+    array[k] = array[k+1];
+}
+
+
+When k == size-1:
+
+array[size-1] = array[size];   // ❌ out of bounds
+
+2️⃣ Missing j-- after removing an element
+
+After shifting and reducing size, the new element at index j must be rechecked.
+
+Without j--, duplicates can be skipped.
+
+
+
+
+tmp/GFhr28NWZy/main.c:6:23: warning: 'sizeof' on array function parameter 'array' will return size of 'int *' [-Wsizeof-array-argument]
+    6 |     int size= ((sizeof(array))/(sizeof(array[0])));
+      |                       ^
+/tmp/GFhr28NWZy/main.c:4:28: note: declared here
+    4 | void remove_duplicates(int array[])
+      |                        ~~~~^~~~~~~
+1 2 
+
+=== Code Execution Successful ===
+
+Great! That warning is very important in C.
+
+It means:
+
+You cannot use sizeof() to get the length of an array inside a function.
+
+Because inside a function, array[] becomes a pointer, not an actual array.
+
+✅ Why the warning happens
+Inside main():
+int arr[] = {1, 2, 2, 3};
+sizeof(arr) // works here (actual array)
+
+Inside function:
+void remove_duplicates(int array[])
+
+
+Here, array is actually:
+
+int *array
+
+
+So:
+
+sizeof(array)  --> size of pointer (usually 8 bytes)
+
+
+Not the number of elements!
+*/

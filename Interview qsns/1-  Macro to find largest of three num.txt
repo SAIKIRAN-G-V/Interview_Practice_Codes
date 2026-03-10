@@ -1,0 +1,34 @@
+// Macro to find largest of three nums
+
+
+#include <stdio.h>
+#define MAX(a,b,c)  (a>b)?((a>c)?(a):(c)):((b>c)?(b):(c))
+int main() {
+    // Write C code here
+    int a=-75;
+    int b=-195;
+    int c = -1111;
+    printf("%d",MAX(a,b,c));
+
+    return 0;
+}
+
+/*Method 2
+#include <stdio.h>
+
+int main(void)
+{
+    int a = 10, b = 25, c = 15;
+    int max;
+
+    if (a >= b && a >= c)
+        max = a;
+    else if (b >= a && b >= c)
+        max = b;
+    else*
+        max = c;
+
+    printf("Max = %d\n", max);
+    return 0;
+}
+*/

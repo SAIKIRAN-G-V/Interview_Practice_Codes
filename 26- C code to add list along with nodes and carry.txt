@@ -1,0 +1,141 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+#include<stdlib.h>
+typedef struct Node
+{
+    int Data;
+    struct Node* Next;
+}sll;
+
+struct Node* Head1=NULL;
+struct Node* Head2=NULL;
+struct Node* Head3=NULL;
+
+//function to create a new node
+sll* create_node(int data)
+{
+    sll* New= (sll*)malloc(sizeof(sll));
+    if(New == NULL)
+    {
+        printf("Unable to Create Newnode Error\n");
+        exit(1);
+    }
+    New->Data = data;
+    New->Next = NULL;
+    
+    return New;
+}
+//function add first
+void add_first(sll **head, int Value)
+{
+    sll* Newnode = create_node(Value);
+    
+    //if list is empty add node eto head
+    if(*head == NULL)
+    {
+        *head = Newnode;
+        return;
+    }
+    
+    Newnode->Next= *head;
+    *head = Newnode;
+}
+
+sll* reverse_list(sll* head) {
+    sll* prev = NULL;
+    sll* curr = head;
+    sll* next = NULL;
+    while (curr != NULL) {
+        next = curr->Next;
+        curr->Next = prev;
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}
+
+// function to add a node at last
+void add_last(sll **head, int Value)
+{
+    sll* Newnode= create_node(Value);
+    //if list is empty add node to head
+    if(*head == NULL)
+    {
+        *head = Newnode;
+        return;
+    }
+    sll *temp = *head;
+    //Traverse till last
+    while(temp->Next !=NULL)
+    {
+        temp = temp->Next;
+    }
+    temp->Next = Newnode;
+}
+
+void print_list(sll* head)
+{
+    sll*  temp = head;
+    
+    while(temp!= NULL)
+    {
+        printf("%d ", temp->Data);
+        temp = temp->Next;
+    }
+    printf("\n");
+}
+
+//Function to  add each node and push to 3rd list
+void sum_list(sll  ** head1, sll** head2)
+{
+    head1 = reverse_list(head1);
+    head2 = reverse_list(head2);
+    
+    int carry=0;
+    sll* Result = NULL;
+    
+    while(head1 != NULL && head2 != NULL && carry >0)
+    {
+        int val1= (head1 != NULL )?head1->Data:0;
+        int val2= (head2 != NULL )?head2->Data:0;
+        
+        int sum = val1+ val2 +carry;
+        carry = sum/10;
+        sum = sum%10;
+        
+        add_last(&Result, sum);
+        
+        if(head1) head1= head1->Next;
+        if(head2) head2= head2->Next;
+    }
+    Result = reverse_list(Result);
+    return Result;
+}
+
+
+
+int main() {
+   //  Write C code here
+ // printf("Try programiz.pro");
+    add_first(&Head1,10);
+    add_first(&Head1,8);
+   add_first(&Head1,7);    
+    
+    print_list(Head1);
+       printf("\n");
+ 
+    add_first(&Head2,9);
+    add_first(&Head2,0);
+    add_first(&Head2,1);    
+    
+    print_list(Head2);
+           printf("\n");
+
+   Head3 = sum_list(Head1, Head2);
+    printf("Sum:   ");
+    print_list(Head3);
+
+
+
+    return 0;
+}

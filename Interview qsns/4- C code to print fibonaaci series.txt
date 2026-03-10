@@ -1,0 +1,50 @@
+// C code to print fibonaaci series 
+
+
+// print upto a range of fiboancci num
+#include <stdio.h>
+
+int main() {
+    // Write C code here
+    int first =0 , second = 1, next= 0, num=118, n=1;
+    if(num>0)
+    {
+        while(next<=num)
+        {
+            printf("%d ", next);
+            first = second;
+            second = next;
+            next= first+second;
+           // n++;
+        }
+        
+    }
+    printf("Try programiz.pro");
+
+    return 0;
+}
+
+
+//print n range of Fibonacci numbers
+// Online C compiler to run C program online
+#include <stdio.h>
+
+int main() {
+    // Write C code here
+    int first =0 , second = 1, next= 0, num=10;
+    if(num>0)
+    {
+        while(num!=0)
+        {
+            printf("%d ", next);
+            first = second;
+            second = next;
+            next= first+second;
+            num--;
+        }
+        
+    }
+    printf("Try programiz.pro");
+
+    return 0;
+}

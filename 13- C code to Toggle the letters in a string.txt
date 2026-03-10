@@ -1,0 +1,96 @@
+// Toggle the letters in a string
+
+
+#include<stdio.h>
+void toggle_letters(char array[])
+{
+    for(int i =0; array[i]!= '\0'; i++)
+    {   
+        if(array[i] >= 'A' && array[i] <= 'Z')
+        {
+            array[i]= array[i]+32;
+        }
+        else if(array[i] >= 'a' && array[i] <= 'z')
+        {
+            array[i] = array[i] - 32; 
+        }
+
+    }   
+    /*
+       int i=0;
+       while(array[i] != '\0')
+       {
+       
+        if(array[i] >= 'A' && array[i] <= 'Z')
+        {
+            array[i]= array[i]+32;
+        }
+        else if(array[i] >= 'a' && array[i] <= 'z')
+        {
+            array[i] = array[i] - 32;
+        }
+        i++;
+       }
+                               
+
+       */
+
+    printf("The string after toggling is: %s\n", array);
+
+}
+
+
+int main()
+{
+    char string[] = "SaIKIrAN";
+    printf("The string before toggling is: %s\n", string);
+// Toggle the letters in a string
+
+
+#include<stdio.h>
+void toggle_letters(char array[])
+{
+    for(int i =0; array[i]!= '\0'; i++)
+    {   
+        if(array[i] >= 'A' && array[i] <= 'Z')
+        {
+            array[i]= array[i]+32;
+        }
+        else if(array[i] >= 'a' && array[i] <= 'z')
+        {
+            array[i] = array[i] - 32; 
+        }
+
+    }   
+    /*
+       int i=0;
+       while(array[i] != '\0')
+       {
+       
+        if(array[i] >= 'A' && array[i] <= 'Z')
+        {
+            array[i]= array[i]+32;
+        }
+        else if(array[i] >= 'a' && array[i] <= 'z')
+        {
+            array[i] = array[i] - 32;
+        }
+        i++;
+       }
+                               
+
+       */
+
+    printf("The string after toggling is: %s\n", array);
+
+}
+
+
+int main()
+{
+    char string[] = "SaIKIrAN";
+    printf("The string before toggling is: %s\n", string);
+toggle_letters(string);
+    return 0;
+}
+                                                                                                    

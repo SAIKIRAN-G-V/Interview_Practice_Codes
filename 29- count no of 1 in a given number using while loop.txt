@@ -1,0 +1,15 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+
+int main() {
+    // Write C code here
+    int count = 0;
+    int n =255;
+    while (n) {
+        n &= (n - 1);
+        count++;
+}
+    printf("%d", count);
+
+    return 0;
+}
